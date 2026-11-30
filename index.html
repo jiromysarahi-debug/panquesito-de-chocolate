@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi panquesito de chocolate</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080808;
+  color: #e8e4dc;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow-x: hidden;
+}
+
+/* PORTADA DEL LIBRO */
+
+.cover-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1800px;
+  padding: 30px 15px;
+}
+
+.book {
+  position: relative;
+  width: min(85vw, 430px);
+  height: min(115vw, 570px);
+  max-height: 75vh;
+  min-height: 400px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.6s ease;
+}
+
+.book.open .cover {
+  transform: rotateY(-180deg);
+}
+
+.cover-front,
+.cover-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.cover-front {
+  background:
+    radial-gradient(ellipse, #292929, #080808 75%);
+  border: 10px double #a8a398;
+  outline: 1px solid #a8a398;
+  outline-offset: -19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+}
+
+.cover-front::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid #77736c;
+}
+
+.cover-title {
+  color: #e7e1d5;
+  font-size: clamp(25px, 6vw, 39px);
+  text-align: center;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  font-weight: normal;
+  text-transform: lowercase;
+  position: relative;
+  z-index: 1;
+}
+
+.cover-back {
+  background: #161616;
+  border: 5px double #77736c;
+  transform: rotateY(180deg);
+}
+
+.book-inside {
+  position: absolute;
+  inset: 0;
+  background: #ded9ce;
+  border: 5px double #77736c;
+}
+
+/* CONTENIDO */
+
+.content {
+  display: none;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 70px 22px;
+  text-align: center;
+  animation: appear 2s ease;
+}
+
+.content.visible {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-title {
+  color: #d5d0c5;
+  font-size: 25px;
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin-bottom: 35px;
+}
+
+/* CONTADOR */
+
+.counter {
+  border: 1px solid #77736c;
+  outline: 1px solid #333;
+  outline-offset: 7px;
+  padding: 35px 15px;
+  margin: 35px auto 65px;
+  background: #111;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.time-number {
+  font-size: clamp(23px, 6vw, 38px);
+  color: #eee9df;
+  display: block;
+}
+
+.time-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #aaa69e;
+  margin-top: 12px;
+  display: block;
+}
+
+/* CANCIÓN */
+
+.music {
+  border: 1px solid #77736c;
+  padding: 20px;
+  background: #111;
+  margin-top: 35px;
+}
+
+.music p {
+  color: #d5d0c5;
+  letter-spacing: 2px;
+}
+
+iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+@media(max-width: 450px) {
+  .time-grid {
+    gap: 5px;
+  }
+
+  .time-label {
+    letter-spacing: 1px;
+    font-size: 9px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+
+<div class="cover-screen" id="coverScreen">
+
+  <div class="book" id="book">
+
+    <div class="book-inside"></div>
+
+    <div class="cover" id="cover">
+
+      <div class="cover-front">
+        <h1 class="cover-title">
+          Para mi panquesito de chocolate
+        </h1>
+      </div>
+
+      <div class="cover-back"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- CONTENIDO INTERIOR -->
+
+<main class="content" id="content">
+
+  <h2 class="section-title">
+    Tiempo juntos
+  </h2>
+
+  <div class="counter">
+
+    <div class="time-grid">
+
+      <div>
+        <span class="time-number" id="days">0</span>
+        <span class="time-label">DÍAS</span>
+      </div>
+
+      <div>
+        <span class="time-number" id="hours">0</span>
+        <span class="time-label">HORAS</span>
+      </div>
+
+      <div>
+        <span class="time-number" id="minutes">0</span>
+        <span class="time-label">MINUTOS</span>
+      </div>
+
+      <div>
+        <span class="time-number" id="seconds">0</span>
+        <span class="time-label">SEGUNDOS</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <h2 class="section-title">
+    Watermelon
+  </h2>
+
+  <div class="music">
+
+    <p>John + Jane Q.</p>
+
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/h_dJb1LVzD0"
+      title="Watermelon"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+
+</main>
+
+<script>
+
+// FECHA DE INICIO DE LA RELACIÓN
+const startDate = new Date(2026, 9, 3, 0, 0, 0);
+
+// ABRIR LIBRO
+const book = document.getElementById("book");
+const content = document.getElementById("content");
+
+book.addEventListener("click", function() {
+
+  if (book.classList.contains("open")) return;
+
+  book.classList.add("open");
+
+  setTimeout(function() {
+    document.getElementById("coverScreen").style.display = "none";
+    content.classList.add("visible");
+    updateCounter();
+  }, 1700);
+
+});
+
+// CONTADOR EN TIEMPO REAL
+function updateCounter() {
+
+  const now = new Date();
+  const difference = now - startDate;
+
+  if (difference < 0) {
+    document.getElementById("days").textContent = "0";
+    document.getElementById("hours").textContent = "0";
+    document.getElementById("minutes").textContent = "0";
+    document.getElementById("seconds").textContent = "0";
+    return;
+  }
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor(difference / 3600000) % 24;
+  const minutes = Math.floor(difference / 60000) % 60;
+  const seconds = Math.floor(difference / 1000) % 60;
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
+
+}
+
+updateCounter();
+setInterval(updateCounter, 1000);
+
+</script>
+
+</body>
+</html>
